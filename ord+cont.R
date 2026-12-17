@@ -146,9 +146,10 @@ biv_probit_plus_gaussian_rho <- function(K_ord, cont_shift = K_ord + 1, link = "
 
         v <- (ycont - et2[idx]) / sigma
 
-        theta_u <- ifelse(k < K_ord, zeta[k],  Inf)
-        theta_l <- ifelse(k > 1L,    zeta[k - 1L], -Inf)
-
+        cuts <- c(-Inf, zeta, Inf)
+    
+        theta_l <- cuts[k]
+        theta_u <- cuts[k + 1L]
         uu <- (theta_u - et1[idx] - rho * v) / s
         llow <- (theta_l - et1[idx] - rho * v) / s
         Pk <- pnorm(uu) - pnorm(llow)
